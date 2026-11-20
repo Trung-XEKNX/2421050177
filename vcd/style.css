@@ -1,0 +1,92 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+/* Sidebar */
+.sidebar {
+    position: sticky;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    padding: 15px;
+}
+
+/* Logo */
+.sidebar__logo {
+    margin-bottom: 30px;
+    padding: 10px;
+}
+
+.sidebar__logo a {
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Menu */
+.sidebar__menu {
+    list-style: none;
+}
+
+.sidebar__item {
+    margin-bottom: 8px;
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+
+    padding: 12px 15px;
+    border-radius: 10px;
+
+    color: black;
+    font-size: 16px;
+}
+
+.sidebar__link:hover {
+    background-color: #f2f2f2;
+}
+
+/* Trang đang được chọn */
+.sidebar__link--active {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+
+
+/* MAIN  */
+
+.main-content {
+    min-width: 0;
+    max-width: 640px; 
+    padding: 20px 30px;
+    border-left: 1px solid #e5e5e5;
+    border-right: 1px solid #e5e5e5;
+}
+
+.main-content__header{
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    text-align: center;
+}
+
+.main-content__title {
+    margin-top: 10px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #111;
+}

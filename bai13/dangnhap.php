@@ -9,22 +9,28 @@
                 border: 1px solid black;
                 border-radius: 10px;
                 width: 400px;
-                height: auto;
+                height: 270px;
                 margin: 20vh auto;
                 background-color: antiquewhite;
             }
             input{
                 padding: 5px 0;
                 margin: 10px 0;
+                font-size: large;
+
+                
             }
             form{
                 padding: 10px;
 
             }
             h1{
-                margin: 5px 0;
+                margin: 10px;
             }
-
+            button{
+                margin-top: 20px;
+                font-size: large;
+            }
         </style>
 
     </head>
@@ -40,7 +46,7 @@
                         <input type="password" name="matKhau" id="" placeholder=" Mật khẩu">
                     </div>
                     <div>
-                        <button type="submit"> Đăng nhập </button>
+                        <button type="submit"> SUBMIT </button>
                     </div>
                 </form>
             </div>

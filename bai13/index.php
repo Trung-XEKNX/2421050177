@@ -15,7 +15,7 @@
         ul {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 40px;
             background-color: #191A1B;
             list-style: none;
             font-size: larger;
@@ -26,6 +26,7 @@
             color: white;
             text-decoration: none;
             margin: 10px;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -62,6 +63,9 @@
                 break;
             case 'phim':
                 include 'phim.php';
+                break;
+            case 'themtaikhoan':
+                include 'themtaikhoan.php';
                 break;
         }
     }

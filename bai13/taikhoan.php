@@ -9,6 +9,7 @@
         table {
             width: 100%;
             background: white;
+            margin-top: 20px;
         }
 
         th {
@@ -21,11 +22,26 @@
             text-align: center;
             border-bottom: 1px solid #ddd;
         }
+
+        .them-tai-khoan {
+            color: black;
+            font-size: large;
+            margin-top: 20px;
+            display: inline-block;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+
+        }
+        .cap-nhat, .xoa{
+            color: black;
+            font-family:Arial, Helvetica, sans-serif;
+        }
     </Style>
 </head>
 
 <body>
-    <a href="index.php?page_layout = themtaikhoan.php" style="color: black; font-size:large; margin: 20px;"> THÊM TÀI KHOẢN</a>
+    <a href="index.php?page_layout=themtaikhoan" class="them-tai-khoan"> THÊM TÀI KHOẢN</a>
     <?php
     include 'connect.php';
 
@@ -43,6 +59,8 @@
             <th>Ngày sinh</th>
             <th>Số điện thoại</th>
             <th>Giới tính</th>
+            <th>Chức năng</th>
+
         </tr>
         <?php
         while ($row = mysqli_fetch_array($result)) {
@@ -55,7 +73,12 @@
                 <td><?php echo $row['ngay_sinh'] ?></td>
                 <td><?php echo $row['so_dien_thoai'] ?></td>
                 <td><?php echo $row['gioi_tinh'] ?></td>
+                <td>
+                    <a class="cap-nhat" href="index.php?page_layout=capnhattaikhoan&id=<?php echo $row['id'] ?>">cập nhật</a>
+                    <a class="xoa" href="#">xóa</a>
+                </td>
             </tr>
+
         <?php
         }
         ?>
