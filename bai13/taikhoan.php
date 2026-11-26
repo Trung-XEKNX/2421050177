@@ -75,7 +75,7 @@
                 <td><?php echo $row['gioi_tinh'] ?></td>
                 <td>
                     <a class="cap-nhat" href="index.php?page_layout=capnhattaikhoan&id=<?php echo $row['id'] ?>">cập nhật</a>
-                    <a class="xoa" href="#">xóa</a>
+                    <a class="xoa" href="index.php?page_layout=xoataikhoan&id=<?php echo $row['id'] ?>">xóa</a>
                 </td>
             </tr>
 

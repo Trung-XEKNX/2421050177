@@ -63,9 +63,9 @@
             border: 2px solid black;
 
             background-color: white;
-            color: blue;
-
-            font-size: 15px;
+            color: black;
+            font-size: 20px;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -79,7 +79,7 @@
 
     <form class="Form" action="index.php?page_layout=themtaikhoan" method="POST">
         <div class="">
-            <p><b>Đăng Nhập</b></p>
+            <p><b>Tên Đăng Nhập</b></p>
             <input type="text" name="tendangnhap" id="" placeholder=" Tên đăng nhập">
         </div>
 
@@ -124,7 +124,6 @@
 
     <?php
     include 'connect.php';
-
     if (
         isset($_POST['tendangnhap']) &&
         isset($_POST['matkhau']) &&
@@ -153,7 +152,6 @@
                 // header("location:index.php?page_layout=taikhoan");
             }
         } else {
-            //người dùng nhập đủ thông tin
             echo "<p style='color: red'> vui lòng nhập đầy đủ thông tin </p>";
         }
     }
