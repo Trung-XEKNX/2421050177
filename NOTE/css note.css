@@ -1,0 +1,232 @@
+* {
+    margin: 0;              /* Xóa khoảng cách bên ngoài mặc định */
+    padding: 0;             /* Xóa khoảng cách bên trong mặc định */
+    box-sizing: border-box; /* Width/height bao gồm cả padding và border */
+}
+
+html {
+    scroll-behavior: smooth; /* Cuộn trang mượt mà */
+    font-size: 16px;         /* Thiết lập cỡ chữ gốc */
+    list-style: none;     /* Xóa dấu đầu dòng mặc định -- thẻ li */
+    text-decoration: none;    /* Không hiện gạch chân khi hover -- thẻ a */
+}
+
+body {
+    width: 100%;             /* Chiều rộng 100% */
+    min-height: 100vh;       /* Chiều cao tối thiểu bằng màn hình */
+    font-family: Arial, sans-serif; /* Chọn font chữ */
+    font-size: 16px;         /* Cỡ chữ mặc định */
+    font-weight: 400;        /* Độ đậm chữ */
+    line-height: 1.5;        /* Khoảng cách giữa các dòng */
+    color: #333;             /* Màu chữ */
+    background-color: #fff;  /* Màu nền */
+}
+
+
+.display{
+    display: block;          /* Phần tử dạng khối, chiếm toàn bộ chiều ngang có thể */
+    display: inline;         /* Phần tử nội tuyến, không tự xuống dòng */
+    display: inline-block;   /* Nội tuyến nhưng có thể đặt width và height (margin, padding)*/
+    display: flex;           /* Bố trí các phần tử con theo Flexbox - nằm ngang */
+    display: inline-flex;    /* Flexbox nhưng bản thân phần tử hiển thị nội tuyến */
+    display: grid;           /* Bố trí phần tử con theo dạng lưới */
+    display: inline-grid;    /* Grid nhưng bản thân phần tử hiển thị nội tuyến */
+    display: none;           /* Ẩn phần tử và loại khỏi bố cục */
+    display: contents;       /* Loại bỏ hộp hiển thị của phần tử, giữ các phần tử con */
+    display: table;          /* Hiển thị theo mô hình bảng */
+}
+
+.vanBan{
+    display: flex;              /* Kích hoạt Flexbox */
+
+    justify-content: center;        /* Căn giữa theo trục chính */
+    justify-content: space-between; /* Chia đều khoảng trống giữa các phần tử */
+    justify-content: space-around;  /* Chia khoảng trống xung quanh phần tử */
+    justify-content: space-evenly;  /* Chia khoảng trống đồng đều */
+
+    align-items: center;        /* Căn giữa theo trục phụ */
+
+    align-self: center;         /* Tự căn chỉnh một phần tử riêng lẻ */
+    flex-wrap: wrap;             /* Cho phép phần tử xuống dòng */
+    flex-wrap: nowrap;           /* Không cho phép xuống dòng */
+
+    flex: 1;                     /* Cho phép phần tử co giãn để chiếm không gian còn lại */
+    flex-grow: 1;                /* Tỷ lệ tăng kích thước */
+    flex-shrink: 1;              /* Tỷ lệ co nhỏ khi thiếu không gian */
+
+    gap: 20px;                   /* Khoảng cách giữa các phần tử con */
+
+    order: 1;                    /* Thay đổi thứ tự hiển thị phần tử */
+}
+
+.kichThuoc{
+    width: 100%;             /* Chiều rộng */
+    height: 300px;           /* Chiều cao */
+    min-width: 200px;        /* Chiều rộng tối thiểu */
+    max-width: 1200px;       /* Chiều rộng tối đa */
+    min-height: 100vh;       /* Chiều cao tối thiểu bằng chiều cao màn hình */
+    max-height: 500px;       /* Chiều cao tối đa */
+    width: auto;             /* Chiều rộng tự động */
+    height: auto;            /* Chiều cao tự động theo nội dung hoặc tỷ lệ */
+
+    width: 50vw;             /* Chiều rộng bằng 50% chiều rộng màn hình */
+    height: 50vh;            /* Chiều cao bằng 50% chiều cao màn hình */
+    width: 10rem;            /* Chiều rộng theo đơn vị rem */
+    aspect-ratio: 16 / 9;    /* Giữ tỷ lệ chiều rộng và chiều cao 16:9 */
+
+    min-width: 0;            /* Cho phép phần tử co nhỏ đến 0 */
+    max-width: 100%;         /* Không cho rộng vượt quá phần tử cha */
+}
+
+.Padding-Margin{
+    margin: 20px;             /* Khoảng cách bên ngoài cả 4 phía */
+    margin: 10px 20px;        /* Trên dưới 10px, trái phải 20px */
+    margin: 10px 20px 30px;   /* Trên 10px, trái phải 20px, dưới 30px */
+    margin: 10px 20px 30px 40px; /* Trên, phải, dưới, trái */
+    margin-top: 10px;         /* Khoảng cách phía trên */
+    margin-right: 10px;       /* Khoảng cách bên phải */
+    margin-bottom: 10px;      /* Khoảng cách phía dưới */
+    margin-left: 10px;        /* Khoảng cách bên trái */
+    margin: 0 auto;           /* Căn giữa phần tử block có chiều rộng xác định */
+
+    padding :10px;            /* tương tự */
+}
+
+.duongVien{
+    border: 1px solid #ccc;       /* Viền 1px, nét liền, màu xám */
+
+    border: none;                 /* Xóa viền */
+    border-width: 1px;            /* Độ dày viền */
+    border-style: solid;          /* Kiểu viền */
+    border-color: #333;           /* Màu viền */
+
+    border-radius: 8px;           /* Bo tròn 4 góc */
+    border-radius: 50%;           /* Tạo hình tròn nếu phần tử vuông */
+    border-radius: 10px 20px;     /* Bo góc theo cặp */
+    border-top-left-radius: 10px; /* Bo góc trên bên trái */
+
+    outline: none;                /* Xóa đường viền ngoài */
+    outline: 2px solid blue;    /* Tạo đường viền ngoài */
+    outline-offset: 3px;          /* Khoảng cách giữa outline và phần tử */
+}
+
+.color{
+    color: red;                         /* Màu chữ */
+    color: rgb(210, 207, 207);          /* Màu RGB */
+    color: rgba(0, 0, 0, 0.5);          /* Màu RGBA với độ trong suốt */
+    color: transparent;                   /* Chữ trong suốt */
+
+    background-color: #ffffff;        /* Màu nền */
+    background-color: transparent;      /* Nền trong suốt */
+    background-image: url("image.jpg"); /* Đặt ảnh làm nền */
+    background-position: center;        /* Căn ảnh nền vào giữa */
+    background-position: top right;     /* Đặt ảnh nền góc trên bên phải */
+    background-size: cover;             /* Phủ kín vùng nền, có thể cắt ảnh */
+    background-size: contain;           /* Hiển thị toàn bộ ảnh, có thể còn khoảng trống */
+    background-size: 100% 100%;         /* Kéo ảnh phủ đúng kích thước vùng nền */
+    background-attachment: fixed;       /* Giữ ảnh nền cố định khi cuộn */
+    background: #222 url("bg.jpg") center / cover no-repeat; /* Viết gộp các thuộc tính nền */
+
+    opacity: 0.5;                       /* Độ trong suốt của toàn bộ phần tử */
+}
+
+.font{
+    text-decoration: none;           /* Bỏ gạch chân hoặc trang trí chữ */
+    text-decoration: underline;      /* Gạch chân */
+    text-transform: uppercase;       /* Chuyển thành chữ in hoa */
+    text-transform: capitalize;      /* Viết hoa chữ cái đầu mỗi từ */
+
+    text-shadow: 2px 2px 4px #000;   /* Tạo bóng cho chữ */
+    white-space: nowrap;             /* Không cho chữ xuống dòng */
+    white-space: normal;              /* Cho phép xuống dòng bình thường */
+    overflow-wrap: break-word;       /* Cho phép ngắt từ dài để tránh tràn */
+    word-break: break-all;           /* Có thể ngắt từ tại bất kỳ vị trí nào */
+}
+
+.overflow{
+    overflow: hidden;         /* Ẩn phần nội dung tràn */
+    overflow: scroll;         /* Luôn hiển thị thanh cuộn */
+    overflow: auto;           /* Tự động hiện thanh cuộn khi cần */
+    overflow-x: hidden;       /* Ẩn nội dung tràn theo chiều ngang */
+    overflow-y: auto;         /* Tự động cuộn theo chiều dọc */
+}
+.position{ /*dùng top: 0; với fixed, sticky để gắn cố định thanh công cụ lên trên cùng*/
+    position: static;    /* Vị trí mặc định */
+    position: relative;  /* Định vị tương đối so với vị trí ban đầu */
+    position: absolute;  /* Định vị theo phần tử cha có position phù hợp */
+    position: fixed;     /* Cố định theo khung nhìn trình duyệt */
+    position: sticky;    /* Dính vào vị trí khi cuộn trang */
+
+    top: 0;              /* Khoảng cách từ cạnh trên */
+
+    inset: 0;            /* Đặt cả 4 cạnh bằng 0 */
+    inset: 10px 20px;    /* Trên dưới 10px, trái phải 20px */
+
+    z-index: 10;         /* Xác định thứ tự lớp hiển thị */
+}
+
+.Pseudo-class:hover { background-color: blue;}        /* áp dụng css Khi di chuột vào phần tử */
+.Pseudo-class:active { background-color: blue;}       /* áp dụng css Khi phần tử đang được nhấn */
+
+.transition{
+    transition: all 0.3s ease;       /* Chuyển đổi tất cả thuộc tính có thể animate trong 0.3 giây */
+    transition: background-color 0.3s; /* Chỉ chuyển đổi màu nền */
+    transition-duration: 0.3s;       /* Thời gian hiệu ứng */
+    transition-delay: 0.2s;          /* Thời gian chờ trước khi hiệu ứng bắt đầu */
+    transition-property: all;        /* Các thuộc tính được chuyển đổi */
+    transition-timing-function: ease; /* Tốc độ chuyển đổi */
+    transition-timing-function: linear;      /* Tốc độ đều */
+
+    transform: scale(1.2);            /* Phóng to 1.2 lần */
+    transform: scale(0.8);            /* Thu nhỏ còn 80% */
+
+}
+.conTro{
+    cursor: pointer;      /* Con trỏ hình bàn tay */
+    cursor: default;       /* Con trỏ mặc định */
+    cursor: text;          /* Con trỏ nhập văn bản */
+    cursor: not-allowed;   /* Báo hiệu không được phép */
+    cursor: wait;          /* Con trỏ chờ */
+    cursor: grab;          /* Con trỏ biểu thị có thể kéo */
+    cursor: grabbing;      /* Con trỏ khi đang kéo */
+
+    pointer-events: none;  /* Không nhận sự kiện chuột */
+    pointer-events: auto;  /* Cho phép nhận sự kiện chuột */
+
+    user-select: none;     /* Không cho chọn văn bản */
+    user-select: text;     /* Cho phép chọn văn bản */
+}
+
+img{
+    object-fit: fill;        /* Kéo ảnh theo kích thước khung, có thể méo ảnh */
+    object-fit: contain;     /* Hiển thị toàn bộ ảnh, có thể có khoảng trống */
+    object-fit: cover;       /* Phủ kín khung, có thể cắt ảnh */
+    object-fit: none;        /* Giữ kích thước gốc của ảnh */
+    object-fit: scale-down;  /* Chọn giữa none và contain */
+
+    object-position: center;      /* Căn ảnh vào giữa */
+    object-position: center top;  /* Căn giữa theo ngang, phía trên theo dọc */
+}
+
+.table{
+    border-collapse: collapse;   /* Gộp các đường viền bảng */
+    border-collapse: separate;    /* Giữ đường viền riêng biệt */
+    border-spacing: 5px;          /* Khoảng cách giữa các ô */
+    table-layout: fixed;           /* Cố định bố cục cột bảng */
+    table-layout: auto;            /* Tự động điều chỉnh độ rộng cột */
+    caption-side: bottom;          /* Đặt tiêu đề bảng phía dưới */
+}
+
+/* Media Query */
+@media screen and (max-width: 1200px) {}
+    /* Áp dụng khi màn hình rộng tối đa 1200px */
+@media screen and (max-width: 992px) {}
+@media screen and (max-width: 768px) {}
+
+@media screen and (min-width: 768px) {
+    /* Áp dụng khi màn hình rộng từ 768px trở lên */
+}
+@media (orientation: landscape) {}
+    /* Áp dụng khi màn hình nằm ngang */
+@media (orientation: portrait) {}
+    /* Áp dụng khi màn hình nằm dọc */

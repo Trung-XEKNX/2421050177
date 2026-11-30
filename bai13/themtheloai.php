@@ -1,66 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+include_once 'connect.php';
+?>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+    .tieu-de {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px;
+        padding: 10px 80px;
+        color: black;
+        border-radius: 8px;
+        background-color: antiquewhite;
+        border: 2px solid black;
+        font-size: 30px;
+        font-weight: bold;
+    }
 
-        .tieu-de {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 10px;
-            padding: 10px 80px;
-            color: black;
-            border-radius: 8px;
-            background-color: antiquewhite;
-            border: 2px solid black;
-            font-size: 30px;
-            font-weight: bold;
-        }
+    .Form {
+        text-align: center;
+        border: 2px solid black;
+        border-radius: 10px;
+        width: 400px;
+        height: auto;
+        margin: 10px auto;
+        padding: 15px 25px;
+        background-color: antiquewhite;
+    }
 
-        .Form {
-            text-align: center;
-            border: 2px solid black;
-            border-radius: 10px;
-            width: 400px;
-            height: auto;
-            margin: 10px auto;
-            padding: 15px 25px;
-            background-color: antiquewhite;
-        }
+    .Form p {
+        margin: 10px 0 5px 0;
+        color: #333;
+        text-align: left;
+    }
 
-        .Form p {
-            margin: 10px 0 5px 0;
-            color: #333;
-            text-align: left;
-        }
+    .Form input,
+    .Form select {
+        width: 100%;
+        padding: 7px;
+    }
 
-        .Form input,
-        .Form select {
-            width: 100%;
-            padding: 7px;
-        }
-
-        .Form button {
-            margin: 22px 0 5px 0;
-            padding: 5px;
-            width: 100%;
-            border-radius: 15px;
-            border: 2px solid black;
-            background-color: white;
-            color: black;
-            font-size: 20px;
-            font-weight: bold;
-        }
-    </style>
-</head>
+    .Form button {
+        margin: 22px 0 5px 0;
+        padding: 5px;
+        width: 100%;
+        border-radius: 15px;
+        border: 2px solid black;
+        background-color: white;
+        color: black;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
 
 <body>
     <div style="text-align: center;">
@@ -79,10 +74,7 @@
     </form>
 
     <?php
-    include 'connect.php';
-    if (
-        isset($_POST['theloai'])
-    ) {
+    if (isset($_POST['theloai'])) {
         $theloai = $_POST['theloai'];
 
         if (!empty($theloai)) {
@@ -90,8 +82,8 @@
 
             $result = mysqli_query($conn, $sql);
             if ($result) {
-                // echo "<script>window.location.href = 'theloai.php';</script>";
-                // exit();
+                header("Location: index.php?page_layout=danhmuc");
+                exit();
             } else {
                 echo "<p style='color: red; text-align: center;'>Lỗi thêm dữ liệu: " . mysqli_error($conn) . "</p>";
             }
@@ -100,7 +92,4 @@
         }
     }
     ?>
-    ?>
 </body>
-
-</html>

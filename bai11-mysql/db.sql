@@ -1,13 +1,5 @@
 create database netflix;
 
--- phim --
--- the_loai --
--- quoc_gia --
--- dien_vien --
--- dao_dien --
--- tap_phim --
--- nguoi_dung --
-
 -- table Người dùng --
 id int
 ten_dang_nhap varchar(30)

@@ -1,0 +1,72 @@
+<div Phân tích các bước làm bài>
+    1. Header
+
+    2. Slider
+
+    3. Content
+
+    4. Footer
+
+    2. Dựng base (xây móng)
+
+    3. Xây dựng từng thành phần theo phân tích
+
+    4. Hoàn thiện
+</div>
+
+<!-- Dùng để nhập nội dung văn bản nhiều dòng. -->
+<textarea name="content" id="content" rows="5" cols="30" placeholder="Nhập nội dung..."></textarea>
+
+<select name="gender" id="gender">
+    <option value="">-- Chọn giới tính --</option>
+    <option value="male">Nam</option>
+    <option value="female">Nữ</option>
+    <option value="other">Khác</option>
+</select>
+
+<button type="button">Nút thông thường</button>
+<button type="submit">Gửi biểu mẫu</button>
+<button type="reset">Đặt lại biểu mẫu</button>
+
+
+<input type="text" placeholder="Nhập họ tên">
+<input type="password" placeholder="Mật khẩu">
+<input type="email" placeholder="Nhập email">
+<input type="number" min="1" max="100">
+<input type="tel" placeholder="Số điện thoại">
+<input type="url" placeholder="https://example.com">
+<input type="date">
+<input type="time">
+<input type="datetime-local">
+<input type="month">
+<input type="color">
+<input type="range" min="0" max="100">
+<input type="file" accept="image/*">
+<input type="hidden" name="user_id" value="10">
+
+<!-- Checkbox: Có thể chọn nhiều -->
+<label>
+    <input type="checkbox" name="hobby[]" value="game">
+    Chơi game
+</label>
+
+<label>
+    <input type="checkbox" name="hobby[]" value="music">
+    Nghe nhạc
+</label>
+
+<!-- Radio: Chỉ chọn một trong cùng nhóm name -->
+<label>
+    <input type="radio" name="gender" value="male">
+    Nam
+</label>
+
+<label>
+    <input type="radio" name="gender" value="female">
+    Nữ
+</label>
+
+<!-- Upload file -->
+<input type="file" name="fileToUpload" accept="image/*">
+<button type="submit" name="submit">Gửi</button>
+

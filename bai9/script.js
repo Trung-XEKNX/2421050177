@@ -12,6 +12,6 @@ function doiCheDo() {
             document.getElementsByClassName("che-do")[0].style = "color: black";
         document.getElementsByClassName("che-do")[0].innerHTML = "chế độ sáng"
         document.getElementsByTagName("img")[0].src = "mattroi.png"
-        cheDo=true;
+        cheDo = true;
     }
 }

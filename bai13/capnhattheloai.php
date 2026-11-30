@@ -1,73 +1,87 @@
 <?php
-include 'connect.php';
+include_once 'connect.php';
 $id = $_GET['id'];
+
 $sql = "SELECT * FROM `the_loai` WHERE id = '$id'";
 $result = mysqli_query($conn, $sql);
 $theloai = mysqli_fetch_assoc($result);
+
+if (isset($_POST['tentheloai'])) {
+    $tentheloai = $_POST['tentheloai'];
+
+    if (!empty($tentheloai)) {
+        $sql_update = "UPDATE `the_loai` 
+                       SET `ten_the_loai` = '$tentheloai'
+                       WHERE id = '$id'";
+
+        $result_update = mysqli_query($conn, $sql_update);
+        if ($result_update) {
+            header("Location: index.php?page_layout=danhmuc");
+            exit();
+        } else {
+            echo "<p style='color: red; text-align: center;'>Lỗi SQL: " . mysqli_error($conn) . "</p>";
+        }
+    } else {
+        echo "<p style='color: red; text-align: center;'>Vui lòng nhập đầy đủ thông tin</p>";
+    }
+}
 ?>
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cập nhật thể loại</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
-        .tieu-de {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 10px;
-            padding: 10px 80px;
-            color: black;
-            border-radius: 8px;
-            background-color: antiquewhite;
-            border: 2px solid black;
-            font-size: 30px;
-            font-weight: bold;
-        }
+    .tieu-de {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px;
+        padding: 10px 80px;
+        color: black;
+        border-radius: 8px;
+        background-color: antiquewhite;
+        border: 2px solid black;
+        font-size: 30px;
+        font-weight: bold;
+    }
 
-        .Form {
-            text-align: center;
-            border: 2px solid black;
-            border-radius: 10px;
-            width: 400px;
-            height: auto;
-            margin: 10px auto;
-            padding: 15px 25px;
-            background-color: antiquewhite;
-        }
+    .Form {
+        text-align: center;
+        border: 2px solid black;
+        border-radius: 10px;
+        width: 400px;
+        height: auto;
+        margin: 10px auto;
+        padding: 15px 25px;
+        background-color: antiquewhite;
+    }
 
-        .Form p {
-            margin: 10px 0 5px 0;
-            color: #333;
-            text-align: left;
-        }
+    .Form p {
+        margin: 10px 0 5px 0;
+        color: #333;
+        text-align: left;
+    }
 
-        .Form input,
-        .Form select {
-            width: 100%;
-            padding: 7px;
-        }
+    .Form input,
+    .Form select {
+        width: 100%;
+        padding: 7px;
+    }
 
-        .Form button {
-            margin: 22px 0 5px 0;
-            padding: 5px;
-            width: 100%;
-            border-radius: 15px;
-            border: 2px solid black;
-            background-color: white;
-            color: black;
-            font-size: 20px;
-            font-weight: bold;
-        }
-    </style>
-</head>
+    .Form button {
+        margin: 22px 0 5px 0;
+        padding: 5px;
+        width: 100%;
+        border-radius: 15px;
+        border: 2px solid black;
+        background-color: white;
+        color: black;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
 
 <body>
     <div style="text-align: center;">
@@ -84,27 +98,4 @@ $theloai = mysqli_fetch_assoc($result);
             <button type="submit" name="capnhattk">Cập nhật thể loại</button>
         </div>
     </form>
-
-    <?php
-    if (
-        isset($_POST['tentheloai']) 
-    ) {
-        $tenphim = $_POST['tentheloai'];
-
-        if (!empty($tentheloai) ) {
-            $sql = "UPDATE `the_loai` 
-            SET `ten_the_loai`='$tentheloai'
-            WHERE id='$id'";
-
-            $result = mysqli_query($conn, $sql);
-            if ($result) {
-                echo "<script>window.location.href = 'index.php?page_layout=theloai';</script>";
-            }
-        } else {
-            echo "<p style='color: red; text-align: center;'>Vui lòng nhập đầy đủ thông tin</p>";
-        }
-    }
-    ?>
 </body>
-
-</html>

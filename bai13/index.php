@@ -1,3 +1,12 @@
+<?php
+ob_start();
+session_start();
+if (!isset($_SESSION['dangnhap'])) {
+    header("Location: dangnhap.php");
+    exit();
+}
+include 'connect.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -32,12 +41,6 @@
 </head>
 
 <body>
-    <?php
-    session_start();
-    if (!isset($_SESSION['dangnhap'])) {
-        header("Location: trangchu.php");
-    }
-    ?>
     <header>
         <nav>
             <ul>
@@ -49,9 +52,9 @@
         </nav>
     </header>
     <?php
-    if (isset($_GET['page_layout'])) {
+    if (isset($_GET['page_layout'])) { 
         $page  = $_GET['page_layout'];
-        switch ($page) {
+        switch ($page) {    
             case 'trangchu':
                 include 'trangchu.php';
                 break;
@@ -92,6 +95,9 @@
                 include 'xoatheloai.php';
                 break;
         }
+    }
+    else{
+        include 'trangchu.php';
     }
     ?>
 </body>

@@ -1,6 +1,9 @@
 <?php
-include 'connect.php';
+include_once 'connect.php';
 $id = $_GET['id'];
-$sql = "DELETE FROM `phim` WHERE id = '$id'";
-mysqli_query($conn, $sql);
-echo "<script>window.location.href = 'index.php?page_layout=phim';</script>";
+
+mysqli_query($conn, "DELETE FROM `phim_the_loai` WHERE phim_id = '$id'");
+mysqli_query($conn, "DELETE FROM `phim` WHERE id = '$id'");
+
+header("Location: index.php?page_layout=phim");
+?>
