@@ -118,7 +118,6 @@ if (
 }
 ?>
 
-?>
 <style>
         * {
             box-sizing: border-box;
@@ -258,5 +257,3 @@ if (
         </div>
     </form>
 </body>
-
-</html>

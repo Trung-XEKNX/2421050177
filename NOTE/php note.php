@@ -366,7 +366,6 @@ if (
     //kết thúc xử lí hình ảnh
     if ($uploadOK == 0) {
         echo "<p style='color: red; text-align: center;'>File của bạn chưa được tải lên.</p>";
-
     } else {
         if (move_uploaded_file($_FILES["fileToUpLoad"]["tmp_name"], $target_file)) {
             $sql = "INSERT INTO `phim`(`ten_phim`, `quoc_gia`, `dao_dien_id`, `nam`, `do_tuoi`, `mo_ta`, `trailer`, `poster_url`) 
@@ -392,7 +391,7 @@ if (
 
 ?>
 
-Với xoaphim.php 
+Với xoaphim.php
 <?php
 include_once 'connect.php';
 $id = $_GET['id']; //lấy ID phim cần xóa
@@ -402,3 +401,19 @@ mysqli_query($conn, "DELETE FROM `phim` WHERE id = '$id'"); //Xóa phim trong b�
 
 header("Location: index.php?page_layout=phim"); //chuyển về trang phim sau khi xóa
 ?>
+
+
+
+
+
+<script>
+    function chayTrailer(linkYoutube) { //khai báo hàm với Tham số nhận vào, dùng để truyền đường dẫn video YouTube
+        if (!linkYoutube) return; //k phải video, k có đg dẫn thì dừng 
+        
+        document.getElementById("anhBanner").style.display = "none"; //ẩn banner gốc
+
+        let iframe = document.getElementById("videoTrailer"); //dùng let khai báo biến có thể thay đổi gtri, tìm videotrailer để gán
+        iframe.style.display = "block";  //Hiển thị iframe để chuẩn bị phát video trailer
+        iframe.src = linkYoutube + "?autoplay=1"; // đi link cho iframe + tự động phát
+    }
+</script>

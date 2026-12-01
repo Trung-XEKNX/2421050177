@@ -94,8 +94,8 @@ document.querySelectorAll(".box");      // Lấy tất cả phần tử khớp C
     `document.querySelectorAll('.item')` //(lấy danh sách tất cả phần tử khớp)*
 
 //Thay đổi nội dung & thuộc tính
-    `el.innerHTML = "<b>Nội dung mới</b>";`(hoặc`el.textContent = "Chữ thuần";`)
+    `el.innerHTML = "<b>Nội dung mới</b>";` //(hoặc`el.textContent = "Chữ thuần";`)
     `el.src = "img/moi.jpg";`
-    `el.value = "Giá trị mới";`(dùng cho`<input>`, `<select>`)
+    `el.value = "Giá trị mới";` //(dùng cho`<input>`, `<select>`)
     `el.style.color = "red";`
     `el.classList.add("active");` / `el.classList.remove("active");` / `el.classList.toggle("active");`

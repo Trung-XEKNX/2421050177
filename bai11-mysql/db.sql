@@ -75,11 +75,11 @@ INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`, `email`, `ho_ten`, `ngay_s
 INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`, `email`, `ho_ten`, `ngay_sinh`, `so_dien_thoai`, `gioi_tinh`) VALUES ('nhungnhinhanh17','123456789','nhung@gmail.com','Nguyễn Thị Nhung','2006/07/27','123456789','0');
 INSERT INTO `nguoi_dung`(`ten_dang_nhap`, `mat_khau`, `email`, `ho_ten`, `ngay_sinh`, `so_dien_thoai`, `gioi_tinh`) VALUES ('nhinhinho18','123456789','nhi@gmail.com','Trần Thị Yến Nhi','2006/06/23','12345678','0');
 
-INSERT INTO phim( ten_phim, quoc_gia, dao_dien_id, nam, do_tuoi, mo_ta) VALUES ('Oppenheimer','Mỹ','2','2006/09/11','18','phim rất hay');
-INSERT INTO phim(ten_phim, quoc_gia, dao_dien_id, nam, do_tuoi, mo_ta) VALUES ('Hố đen tử thần','Việt Nam','2','2016/09/11','16','phim rất hay');
-INSERT INTO phim(ten_phim, quoc_gia, dao_dien_id, nam, do_tuoi, mo_ta) VALUES ('Titanic','Mỹ','3','2006/09/11','16','phim rất hay');
-INSERT INTO phim(ten_phim, quoc_gia, dao_dien_id, nam, do_tuoi, mo_ta) VALUES ('Người đàm phán','Mỹ','4','2000/09/11','18','phim rất hay');
-INSERT INTO phim(ten_phim, quoc_gia, dao_dien_id, nam, do_tuoi, mo_ta) VALUES ('Sói già phố Wall','Việt Nam','5','2009/09/11','16','phim rất hay');
+INSERT INTO `phim`(`ten_phim`, `quoc_gia`, `dao_dien_id`, `nam`, `do_tuoi`, `mo_ta`) VALUES ('Oppenheimer','Mỹ','2','2006/09/11','18','phim rất hay');
+INSERT INTO `phim`(`ten_phim`, `quoc_gia`, `dao_dien_id`, `nam`, `do_tuoi`, `mo_ta`) VALUES ('Hố đen tử thần','Việt Nam','2','2016/09/11','16','phim rất hay');
+INSERT INTO `phim`(`ten_phim`, `quoc_gia`, `dao_dien_id`, `nam`, `do_tuoi`, `mo_ta`) VALUES ('Titanic','Mỹ','3','2006/09/11','16','phim rất hay');
+INSERT INTO `phim`(`ten_phim`, `quoc_gia`, `dao_dien_id`, `nam`, `do_tuoi`, `mo_ta`) VALUES ('Người đàm phán','Mỹ','4','2000/09/11','18','phim rất hay');
+INSERT INTO `phim`(`ten_phim`, `quoc_gia`, `dao_dien_id`, `nam`, `do_tuoi`, `mo_ta`) VALUES ('Sói già phố Wall','Việt Nam','5','2009/09/11','16','phim rất hay');
 
 INSERT INTO `phim_dien_vien`(`phim_id`, `dien_vien_id`) VALUES ('1','1');
 INSERT INTO `phim_dien_vien`(`phim_id`, `dien_vien_id`) VALUES ('2','2');
